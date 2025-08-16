@@ -1,0 +1,81 @@
+"Build a backend for CampusOS landing page features using Firebase (Auth, Firestore, Cloud Functions, Storage) + Node.js/Express (if needed). The backend must integrate with the front-end landing page and support real working options.
+
+Functional Requirements:
+
+User Authentication (Students & Companies)
+
+Email/Password signup & login via Firebase Auth.
+
+Google/GitHub OAuth login option.
+
+Different roles: Student / Company.
+
+Newsletter Subscription (Industry Updates)
+
+Newsletter signup form → store emails in Firestore collection newsletterSubscribers.
+
+Option for students to unsubscribe.
+
+Companies can push updates via dashboard → automatically added to a Firestore collection companyUpdates.
+
+A Cloud Function to send weekly digest emails to all subscribers.
+
+Company Updates & News Ticker
+
+Firestore collection companyUpdates with fields: { companyName, title, description, link, date }.
+
+Backend should expose API endpoint /api/updates to fetch updates for landing page ticker.
+
+Features (Dynamic Content Support)
+
+Notes Studio, Project Hub, Skill Tracks, Idea Pitch, Dashboard → backend ready endpoints for data storage.
+
+Example: /api/projects, /api/skills, /api/ideas.
+
+Testimonials Section
+
+Firestore collection testimonials with { name, role, message, type (student/mentor/company) }.
+
+API endpoint /api/testimonials to fetch dynamically.
+
+Gamification & Dashboard Preview
+
+Firestore collection achievements with { userId, badges, points, level }.
+
+API /api/achievements/:userId to fetch progress.
+
+Contact & Lead Form (Footer)
+
+Contact form submission stored in Firestore collection contacts with { name, email, message, date }.
+
+Optional email notification using Firebase Cloud Functions + SendGrid.
+
+Security & Roles
+
+Firestore rules for role-based access:
+
+Students can read/write only their own data.
+
+Companies can push updates but not modify student profiles.
+
+Admin can moderate content.
+
+Tech Stack:
+
+Frontend: React + Tailwind (already built).
+
+Backend: Firebase Auth + Firestore + Cloud Functions (for newsletters, notifications).
+
+Optional: Node.js/Express APIs if external integrations needed.
+
+Storage: Firebase Storage for profile images/project files.
+
+Deliverables:
+
+Firebase project setup (firebase.js).
+
+Firestore schema with collections: users, projects, skills, ideas, newsletterSubscribers, companyUpdates, testimonials, achievements, contacts.
+
+Cloud Functions: newsletter digest sender, contact form email notification.
+
+REST API endpoints for dynamic landing page content.

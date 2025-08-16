@@ -1,6 +1,6 @@
 # Overview
 
-This is a full-stack React application built with Express.js backend, featuring a modern UI component system and database integration. The project appears to be designed as an educational platform with features like notes management, project collaboration, skill tracking, and company connections. It uses a TypeScript-first approach with modern development tools and follows a clean architecture pattern.
+This is CampusOS, a comprehensive web platform for college students built with React frontend and Firebase backend. The platform helps students gain practical skills, build projects, and connect with companies from day one in college. Features include a modern landing page, Firebase authentication with role-based access (Students/Companies), real-time industry updates, gamification with badges and achievements, project portfolio management, skill tracking, and newsletter functionality. The backend uses Firebase (Auth, Firestore, Cloud Functions, Storage) with Express.js API layer and SendGrid for email services.
 
 # User Preferences
 
@@ -17,24 +17,27 @@ Preferred communication style: Simple, everyday language.
 - **Form Handling**: React Hook Form with Zod validation through @hookform/resolvers
 
 ## Backend Architecture
-- **Server**: Express.js with TypeScript
-- **Database ORM**: Drizzle ORM configured for PostgreSQL
+- **Server**: Express.js with TypeScript serving Firebase API endpoints
+- **Database**: Firebase Firestore with role-based security rules
+- **Authentication**: Firebase Auth with Google/GitHub OAuth + email/password
 - **API Design**: RESTful API structure with /api prefix routing
+- **Email Service**: SendGrid integration for newsletter and notifications
 - **Development**: Hot module replacement with Vite integration
-- **Storage Interface**: Abstracted storage layer with in-memory fallback (MemStorage)
+- **File Storage**: Firebase Storage for user uploads and assets
 
 ## Data Storage
-- **Primary Database**: PostgreSQL via Neon serverless
-- **ORM**: Drizzle ORM with schema-first approach
-- **Migrations**: Drizzle Kit for database schema management
-- **Session Storage**: PostgreSQL-based session storage using connect-pg-simple
-- **Schema Location**: Shared schema definitions in `/shared/schema.ts`
+- **Primary Database**: Firebase Firestore (NoSQL document database)
+- **Collections**: newsletterSubscribers, companyUpdates, testimonials, achievements, projects, userSkills, contacts, users
+- **Security Rules**: Role-based access control via firestore.rules
+- **Authentication**: Firebase Auth with JWT tokens
+- **File Storage**: Firebase Storage for images and documents
 
 ## Authentication & Authorization
-- **Session Management**: Express sessions with PostgreSQL storage
-- **User Model**: Basic user schema with username/password authentication
-- **API Security**: Credential-based requests with cookie sessions
-- **Error Handling**: Centralized error handling middleware
+- **Firebase Auth**: Email/password + Google/GitHub OAuth integration
+- **User Roles**: Student vs Company role-based access control
+- **JWT Tokens**: Firebase ID tokens for API authentication
+- **Security Rules**: Firestore rules for data access control
+- **Middleware**: Express middleware for token verification
 
 ## Development Tools
 - **Build System**: Vite with React plugin and TypeScript support

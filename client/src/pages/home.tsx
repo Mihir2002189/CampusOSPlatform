@@ -113,11 +113,33 @@ export default function Home() {
     setIsMobileMenuOpen(false);
   };
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle newsletter subscription
-    console.log("Newsletter signup:", email);
-    setEmail("");
+    if (!email) return;
+    
+    try {
+      const response = await fetch('/api/newsletter/subscribe', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ 
+          email,
+          preferences: ['industry_updates', 'company_news'] 
+        }),
+      });
+
+      if (response.ok) {
+        setEmail('');
+        alert('Successfully subscribed to our newsletter!');
+      } else {
+        const error = await response.json();
+        alert(error.error || 'Failed to subscribe to newsletter');
+      }
+    } catch (error) {
+      console.error('Newsletter subscription error:', error);
+      alert('Failed to subscribe to newsletter');
+    }
   };
 
   return (
